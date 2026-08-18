@@ -1,8 +1,6 @@
 import {
   Clipboard,
-  Download,
   Eraser,
-  FileCode2,
   Minimize2,
   Play,
 } from "lucide-react";
@@ -15,10 +13,8 @@ type ActionToolbarProps = {
   hasOutput: boolean;
   onRun: () => void;
   onMinify: () => void;
-  onExample: () => void;
   onClear: () => void;
   onCopy: () => void;
-  onDownload: () => void;
   onDialectChange: (dialect: SqlDialect) => void;
 };
 
@@ -28,10 +24,8 @@ export function ActionToolbar({
   hasOutput,
   onRun,
   onMinify,
-  onExample,
   onClear,
   onCopy,
-  onDownload,
   onDialectChange,
 }: ActionToolbarProps) {
   const runLabel = tool === "sql-format" ? "格式化 SQL" : tool === "json-escape"
@@ -67,13 +61,6 @@ export function ActionToolbar({
             ))}
           </div>
         ) : null}
-      </div>
-
-      <div className="toolbar-secondary">
-        <button className="button" type="button" onClick={onExample}>
-          <FileCode2 aria-hidden="true" size={12} />
-          示例
-        </button>
         <button className="button" type="button" onClick={onClear}>
           <Eraser aria-hidden="true" size={12} />
           清空
@@ -81,10 +68,6 @@ export function ActionToolbar({
         <button className="button" type="button" onClick={onCopy} disabled={!hasOutput}>
           <Clipboard aria-hidden="true" size={12} />
           复制结果
-        </button>
-        <button className="button" type="button" onClick={onDownload} disabled={!hasOutput}>
-          <Download aria-hidden="true" size={12} />
-          下载
         </button>
       </div>
     </div>

@@ -8,6 +8,18 @@ describe("JSONLab workbench", () => {
     window.localStorage.clear();
   });
 
+  it("starts empty without example or download actions", () => {
+    render(<Page />);
+    expect(screen.getByLabelText("输入内容")).toHaveValue("");
+    expect(screen.queryByRole("button", { name: "示例" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "下载" })).not.toBeInTheDocument();
+
+    const primaryActions = screen.getByRole("button", { name: "清空" }).parentElement;
+    expect(primaryActions).toHaveClass("toolbar-primary");
+    expect(screen.getByRole("button", { name: "复制结果" }).parentElement)
+      .toBe(primaryActions);
+  });
+
   it("formats JSON and reports success", async () => {
     const user = userEvent.setup();
     render(<Page />);

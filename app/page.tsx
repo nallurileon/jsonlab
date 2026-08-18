@@ -20,12 +20,7 @@ import {
   type TransformResult,
 } from "../lib/json-tools";
 import { formatSql, type SqlDialect } from "../lib/sql-tools";
-import {
-  downloadName,
-  sqlExample,
-  TOOL_CONFIG,
-  type ToolId,
-} from "../lib/tool-config";
+import { TOOL_CONFIG, type ToolId } from "../lib/tool-config";
 
 type Status = { tone: StatusTone; message: string };
 type OutputPresentation = "plain" | "json-structure";
@@ -41,7 +36,7 @@ const resultStatus = (tool: ToolId, result: Extract<TransformResult, { ok: true 
 export default function Page() {
   const [tool, setTool] = useState<ToolId>("json-format");
   const [dialect, setDialect] = useState<SqlDialect>("mysql");
-  const [input, setInput] = useState(TOOL_CONFIG["json-format"].example);
+  const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [outputPresentation, setOutputPresentation] =
     useState<OutputPresentation>("plain");
@@ -96,7 +91,7 @@ export default function Page() {
 
   const changeTool = (nextTool: ToolId) => {
     setTool(nextTool);
-    setInput(nextTool === "sql-format" ? sqlExample(dialect) : TOOL_CONFIG[nextTool].example);
+    setInput("");
     setOutput("");
     setOutputPresentation("plain");
     setStatus({ tone: "neutral", message: "等待处理" });
@@ -104,17 +99,10 @@ export default function Page() {
 
   const changeDialect = (nextDialect: SqlDialect) => {
     setDialect(nextDialect);
-    setInput(sqlExample(nextDialect));
+    setInput("");
     setOutput("");
     setOutputPresentation("plain");
     setStatus({ tone: "neutral", message: `已切换到 ${nextDialect === "mysql" ? "MySQL" : "ClickHouse"}` });
-  };
-
-  const showExample = () => {
-    setInput(tool === "sql-format" ? sqlExample(dialect) : TOOL_CONFIG[tool].example);
-    setOutput("");
-    setOutputPresentation("plain");
-    setStatus({ tone: "neutral", message: "已载入示例" });
   };
 
   const clear = () => {
@@ -132,18 +120,6 @@ export default function Page() {
     } catch {
       setStatus({ tone: "error", message: "复制失败，请检查浏览器剪贴板权限" });
     }
-  };
-
-  const download = () => {
-    if (!output) return;
-    const blob = new Blob([output], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = downloadName(tool, dialect);
-    anchor.click();
-    URL.revokeObjectURL(url);
-    setStatus({ tone: "success", message: `已下载 ${anchor.download}` });
   };
 
   const keyboardRun = (event: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -165,10 +141,8 @@ export default function Page() {
           hasOutput={Boolean(output)}
           onRun={run}
           onMinify={() => applyResult(minifyJson(input))}
-          onExample={showExample}
           onClear={clear}
           onCopy={copy}
-          onDownload={download}
           onDialectChange={changeDialect}
         />
         <div
