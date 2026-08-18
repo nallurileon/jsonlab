@@ -284,20 +284,55 @@ textarea:focus-visible {
   font-size: 9px;
 }
 
-.editor-pane textarea {
-  width: 100%;
+.editor-content {
+  --editor-font-size: 13px;
+  --editor-line-size: 22.1px;
+  display: flex;
   flex: 1;
   min-height: 200px;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--editor);
+}
+
+.editor-content[data-readonly="true"] {
+  background: #1d2333;
+}
+
+.editor-line-numbers {
+  width: 42px;
+  min-width: 42px;
+  overflow: hidden;
+  padding: 18px 8px 18px 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.12);
+  color: #69738a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  text-align: right;
+  user-select: none;
+}
+
+.editor-line-number {
+  height: var(--editor-line-size);
+  line-height: var(--editor-line-size);
+}
+
+.editor-pane textarea {
+  width: auto;
+  min-width: 0;
+  flex: 1;
+  min-height: 0;
   display: block;
   resize: vertical;
-  padding: 18px;
+  padding: 18px 18px 18px 12px;
   border: 0;
   border-radius: 0;
   background: var(--editor);
   color: var(--editor-ink);
   caret-color: #a99fff;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: 13px;
+  font-size: var(--editor-font-size);
   line-height: 1.7;
   tab-size: 2;
   white-space: pre;
@@ -348,8 +383,20 @@ textarea:focus-visible {
   min-height: 28px;
   display: flex;
   align-items: stretch;
-  padding: 0 18px;
+  padding: 0;
   background: transparent;
+}
+
+.json-line-number {
+  width: 42px;
+  min-width: 42px;
+  padding: 2px 9px 0 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  color: #69738a;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: right;
+  user-select: none;
 }
 
 .json-code-line[data-highlighted="true"] {
@@ -392,7 +439,7 @@ textarea:focus-visible {
 
 .json-code-line code {
   flex: 1;
-  padding: 2px 0;
+  padding: 2px 18px 2px 12px;
   white-space: pre;
   user-select: text;
 }
@@ -506,6 +553,10 @@ textarea:focus-visible {
     min-height: 300px;
   }
 
+  .editor-content {
+    min-height: 300px;
+  }
+
   .json-result-viewer,
   .json-result-fallback {
     min-height: 300px;
@@ -534,6 +585,16 @@ textarea:focus-visible {
     min-height: 270px;
     padding: 14px;
     font-size: 12px;
+  }
+
+  .editor-content {
+    --editor-font-size: 12px;
+    --editor-line-size: 20.4px;
+    min-height: 270px;
+  }
+
+  .editor-line-numbers {
+    padding-top: 14px;
   }
 
   .json-result-viewer,

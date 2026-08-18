@@ -18,6 +18,8 @@ describe("JSONLab workbench", () => {
     expect(primaryActions).toHaveClass("toolbar-primary");
     expect(screen.getByRole("button", { name: "复制结果" }).parentElement)
       .toBe(primaryActions);
+    expect(screen.getByTestId("input-line-numbers")).toHaveTextContent("1");
+    expect(screen.getByTestId("output-line-numbers")).toHaveTextContent("1");
   });
 
   it("formats JSON and reports success", async () => {

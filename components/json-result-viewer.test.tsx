@@ -31,8 +31,7 @@ describe("JsonResultViewer", () => {
 
     await user.click(screen.getByRole("button", { name: "折叠第 3 行数组" }));
     expect(screen.queryByText('"admin"', { exact: false })).not.toBeInTheDocument();
-    expect(screen.getByText("Array")).toBeVisible();
-    expect(screen.getByText("2")).toBeVisible();
+    expect(screen.getByText("Array").parentElement).toHaveTextContent("Array[2]");
     expect(screen.getByRole("button", { name: "展开第 3 行数组" }))
       .toHaveAttribute("aria-expanded", "false");
 
@@ -56,5 +55,16 @@ describe("JsonResultViewer", () => {
     expect(screen.getByRole("button", { name: "选择第 1 行对象开始括号" }))
       .toHaveAttribute("aria-pressed", "false");
     expect(screen.getByTestId("json-line-2")).toHaveTextContent('"next": true');
+  });
+
+  it("shows source line numbers and preserves them when folded", async () => {
+    const user = userEvent.setup();
+    render(<JsonResultViewer value={value} label="输出结果" />);
+
+    expect(screen.getByTestId("json-line-3")).toHaveTextContent(/^3/);
+    await user.click(screen.getByRole("button", { name: "折叠第 3 行数组" }));
+    expect(screen.getByTestId("json-line-3")).toHaveTextContent(/^3/);
+    expect(screen.getByTestId("json-line-7")).toHaveTextContent(/^7/);
+    expect(screen.queryByTestId("json-line-4")).not.toBeInTheDocument();
   });
 });

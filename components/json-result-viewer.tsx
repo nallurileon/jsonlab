@@ -74,13 +74,23 @@ export function JsonResultViewer({ value, label }: JsonResultViewerProps) {
   const selected = selectedId ? structureById.get(selectedId) : undefined;
 
   if (structures.length === 0) {
+    const fallbackLines = value.split("\n");
     return (
       <section className="editor-pane json-result-pane" aria-label={`${label}编辑区`}>
         <div className="editor-heading">
           <span>{label}</span>
           <span>{value ? value.split("\n").length : 0} 行</span>
         </div>
-        <pre className="json-result-fallback" aria-label={label}>{value}</pre>
+        <div className="json-result-viewer" aria-label={label} role="region">
+          <div className="json-code-lines">
+            {fallbackLines.map((line, index) => (
+              <div className="json-code-line" key={index}>
+                <span className="json-line-number" aria-hidden="true">{index + 1}</span>
+                <code>{renderJsonText(line, `fallback-${index}`)}</code>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
     );
   }
@@ -193,6 +203,9 @@ export function JsonResultViewer({ value, label }: JsonResultViewerProps) {
                 data-testid={`json-line-${line.lineNumber}`}
                 key={line.key}
               >
+                <span className="json-line-number" aria-hidden="true">
+                  {line.lineNumber}
+                </span>
                 <code>{line.pieces.map(renderPiece)}</code>
               </div>
             );
